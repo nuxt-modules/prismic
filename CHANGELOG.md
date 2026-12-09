@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [5.5.0](https://github.com/nuxt-modules/prismic/compare/v5.4.0...v5.5.0) (2026-12-09)
+
+
+### Features
+
+* use documentAPIEndpoint from prismic.config.json ([#251](https://github.com/nuxt-modules/prismic/issues/251)) ([6b3beb0](https://github.com/nuxt-modules/prismic/commit/6b3beb01f47a8b102167a18d5058e2ccb474a7fa))
+
 ## [5.4.0](https://github.com/nuxt-modules/prismic/compare/v5.3.1...v5.4.0) (2026-11-04)
 
 
