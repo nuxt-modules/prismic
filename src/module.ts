@@ -243,9 +243,15 @@ export default defineNuxtModule<PrismicModuleOptions>({
 			const prismicConfig = readPrismicConfig(prismicConfigPath);
 
 			const configKeys: string[] = [];
-			if (!moduleOptions.endpoint && prismicConfig.repositoryName) {
-				moduleOptions.endpoint = prismicConfig.repositoryName;
-				configKeys.push("repository name");
+			const endpoint =
+				prismicConfig.documentAPIEndpoint || prismicConfig.repositoryName;
+			if (!moduleOptions.endpoint && endpoint) {
+				moduleOptions.endpoint = endpoint;
+				configKeys.push(
+					prismicConfig.documentAPIEndpoint
+						? "document API endpoint"
+						: "repository name",
+				);
 			}
 			if (!moduleOptions.clientConfig?.routes && prismicConfig.routes) {
 				moduleOptions.clientConfig!.routes = prismicConfig.routes;
@@ -552,6 +558,7 @@ function fileExists(path?: string, extensions = ["js", "ts"]): string | null {
 
 type PrismicConfig = {
 	repositoryName?: string;
+	documentAPIEndpoint?: string;
 	routes?: Route[];
 };
 
@@ -578,6 +585,13 @@ function readPrismicConfig(configPath: string): PrismicConfig {
 			typeof rawConfig.repositoryName === "string"
 		) {
 			config.repositoryName = rawConfig.repositoryName;
+		}
+
+		if (
+			"documentAPIEndpoint" in rawConfig &&
+			typeof rawConfig.documentAPIEndpoint === "string"
+		) {
+			config.documentAPIEndpoint = rawConfig.documentAPIEndpoint;
 		}
 
 		if ("routes" in rawConfig && Array.isArray(rawConfig.routes)) {
