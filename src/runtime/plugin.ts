@@ -88,7 +88,10 @@ export default defineNuxtPlugin({
 					script: [
 						{
 							key: "prismic-preview",
-							src: getToolbarSrc(client.repositoryName, { version: 5 }),
+							src: getToolbarSrc(client.repositoryName, {
+								version: 5,
+								host: client.host,
+							}),
 							async: true,
 							defer: true,
 							crossorigin: "anonymous",

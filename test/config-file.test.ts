@@ -18,4 +18,15 @@ describe("prismic.config.json", async () => {
 		expect(html).toContain(`<div id="routes-count">1</div>`);
 		expect(html).toContain(`<div id="route-path">/:uid</div>`);
 	});
+
+	it("loads the host from prismic.config.json", async () => {
+		const html = await $fetch("/");
+
+		expect(html).toContain(
+			`<div id="endpoint">https://config-file-repository.cdn.wroom.io/api/v2</div>`,
+		);
+		expect(html).toContain(
+			'src="https://static.cdn.prismic.io/prismic.js?repo=config-file-repository.wroom.io&v=5"',
+		);
+	});
 });
