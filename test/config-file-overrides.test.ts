@@ -11,7 +11,7 @@ describe("prismic.config.json overrides", async () => {
 		),
 	});
 
-	it("uses nuxt config over the repository name from prismic.config.json", async () => {
+	it("uses nuxt config over the repository name and host from prismic.config.json", async () => {
 		const html = await $fetch("/");
 
 		expect(html).toContain(
@@ -19,11 +19,6 @@ describe("prismic.config.json overrides", async () => {
 		);
 		expect(html).toContain(`<div id="routes-count">1</div>`);
 		expect(html).toContain(`<div id="route-path">/:uid</div>`);
-	});
-
-	it("uses the clientConfig host over the host from prismic.config.json", async () => {
-		const html = await $fetch("/");
-
 		expect(html).toContain(
 			`<div id="endpoint">https://nuxt-config-repository.cdn.dev-tools-wroom.com/api/v2</div>`,
 		);

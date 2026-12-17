@@ -9,7 +9,7 @@ describe("prismic.config.json", async () => {
 		rootDir: fileURLToPath(new URL("./fixtures/config-file", import.meta.url)),
 	});
 
-	it("loads repository name and routes from prismic.config.json", async () => {
+	it("loads repository name, host and routes from prismic.config.json", async () => {
 		const html = await $fetch("/");
 
 		expect(html).toContain(
@@ -17,11 +17,6 @@ describe("prismic.config.json", async () => {
 		);
 		expect(html).toContain(`<div id="routes-count">1</div>`);
 		expect(html).toContain(`<div id="route-path">/:uid</div>`);
-	});
-
-	it("loads the host from prismic.config.json", async () => {
-		const html = await $fetch("/");
-
 		expect(html).toContain(
 			`<div id="endpoint">https://config-file-repository.cdn.wroom.io/api/v2</div>`,
 		);
