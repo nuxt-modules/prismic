@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [5.6.0](https://github.com/nuxt-modules/prismic/compare/v5.5.0...v5.6.0) (2026-12-17)
+
+
+### Features
+
+* support any Prismic host ([#253](https://github.com/nuxt-modules/prismic/issues/253)) ([d7265f8](https://github.com/nuxt-modules/prismic/commit/d7265f886ec0f01cac9f988b23db67ea5423a48c))
+
 ## [5.5.0](https://github.com/nuxt-modules/prismic/compare/v5.4.0...v5.5.0) (2026-12-09)
 
 
