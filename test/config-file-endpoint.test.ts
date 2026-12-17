@@ -11,11 +11,14 @@ describe("prismic.config.json with documentAPIEndpoint", async () => {
 		),
 	});
 
-	it("queries the documentAPIEndpoint from prismic.config.json", async () => {
+	it("queries the documentAPIEndpoint and loads the toolbar from the host in prismic.config.json", async () => {
 		const html = await $fetch("/");
 
 		expect(html).toContain(
 			`<div id="endpoint">https://config-file-repository.cdn.eu.prismic.io/api/v2</div>`,
+		);
+		expect(html).toContain(
+			'src="https://static.cdn.prismic.io/prismic.js?repo=config-file-repository.eu.prismic.io&v=5"',
 		);
 	});
 });

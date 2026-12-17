@@ -62,7 +62,7 @@
 		"@nuxt/module-builder": "^1.0.4",
 		"@nuxt/schema": "^4.6.4",
 		"@nuxt/test-utils": "^4.4.0",
-		"@prismicio/client": "^7.23.1",
+		"@prismicio/client": "^7.24.0",
 		"@types/node": "^26.6.6",
 		"@vitest/coverage-v8": "^5.1.0",
 		"nuxt": "^4.6.4",
@@ -74,7 +74,7 @@
 		"vue-tsc": "^3.3.14"
 	},
 	"peerDependencies": {
-		"@prismicio/client": "^7.23.0"
+		"@prismicio/client": "^7.24.0"
 	},
 	"engines": {
 		"node": ">=22"

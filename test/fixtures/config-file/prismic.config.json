@@ -1,5 +1,6 @@
 {
 	"repositoryName": "config-file-repository",
+	"host": "wroom.io",
 	"routes": [
 		{
 			"type": "page",

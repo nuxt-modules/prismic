@@ -257,6 +257,10 @@ export default defineNuxtModule<PrismicModuleOptions>({
 				moduleOptions.clientConfig!.routes = prismicConfig.routes;
 				configKeys.push("routes");
 			}
+			if (!moduleOptions.clientConfig?.host && prismicConfig.host) {
+				moduleOptions.clientConfig!.host = prismicConfig.host;
+				configKeys.push("host");
+			}
 
 			if (configKeys.length > 0) {
 				nuxt.options.watch.push(prismicConfigPath);
@@ -559,6 +563,7 @@ function fileExists(path?: string, extensions = ["js", "ts"]): string | null {
 type PrismicConfig = {
 	repositoryName?: string;
 	documentAPIEndpoint?: string;
+	host?: string;
 	routes?: Route[];
 };
 
@@ -592,6 +597,10 @@ function readPrismicConfig(configPath: string): PrismicConfig {
 			typeof rawConfig.documentAPIEndpoint === "string"
 		) {
 			config.documentAPIEndpoint = rawConfig.documentAPIEndpoint;
+		}
+
+		if ("host" in rawConfig && typeof rawConfig.host === "string") {
+			config.host = rawConfig.host;
 		}
 
 		if ("routes" in rawConfig && Array.isArray(rawConfig.routes)) {

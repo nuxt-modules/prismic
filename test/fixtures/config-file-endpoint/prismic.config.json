@@ -1,4 +1,5 @@
 {
 	"repositoryName": "config-file-repository",
+	"host": "eu.prismic.io",
 	"documentAPIEndpoint": "https://config-file-repository.cdn.eu.prismic.io/api/v2"
 }
