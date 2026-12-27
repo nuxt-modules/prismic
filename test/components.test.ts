@@ -40,7 +40,7 @@ describe("components", async () => {
 	it("renders relationships", async () => {
 		const html = await $fetch("/");
 		expect(html.replace(/<!--.*?-->/g, "")).toContain(
-			`<div id="relationship"><a href="/kitchen-sink" class="">relationship</a>`,
+			`<div id="relationship"><a href="/kitchen-sink">relationship</a>`,
 		);
 	});
 });
