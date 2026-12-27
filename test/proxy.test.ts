@@ -24,7 +24,7 @@ describe("proxy", async () => {
 	it("linkResolver", async () => {
 		const html = await $fetch("/");
 		expect(html.replace(/<!--.*?-->/g, "")).toContain(
-			`<div id="relationship"><a href="/link-resolver" class="">relationship</a>`,
+			`<div id="relationship"><a href="/link-resolver">relationship</a>`,
 		);
 	});
 });
